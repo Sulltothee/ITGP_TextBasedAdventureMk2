@@ -14,11 +14,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\ss3626\\AppData\\Local\\Development\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\TextBasedAdventure\\TextBasedAdventure.csproj",
+      "projectUniqueName": "C:\\Users\\ss3626\\AppData\\Local\\Development\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\TextBasedAdventure.csproj",
       "projectName": "TextBasedAdventure",
-      "projectPath": "C:\\Users\\ss3626\\AppData\\Local\\Development\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\TextBasedAdventure\\TextBasedAdventure.csproj",
+      "projectPath": "C:\\Users\\ss3626\\AppData\\Local\\Development\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\TextBasedAdventure.csproj",
       "packagesPath": "C:\\Users\\ss3626\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\ss3626\\AppData\\Local\\Development\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\TextBasedAdventure\\obj\\",
+      "outputPath": "C:\\Users\\ss3626\\AppData\\Local\\Development\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

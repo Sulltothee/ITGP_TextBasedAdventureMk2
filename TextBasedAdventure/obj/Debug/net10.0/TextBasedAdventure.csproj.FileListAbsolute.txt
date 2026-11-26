@@ -1,0 +1,15 @@
+C:\Users\ss3626\AppData\Local\Development\ITGP_TextBasedAdventureMk2\TextBasedAdventure\bin\Debug\net10.0\TextBasedAdventure.exe
+C:\Users\ss3626\AppData\Local\Development\ITGP_TextBasedAdventureMk2\TextBasedAdventure\bin\Debug\net10.0\TextBasedAdventure.deps.json
+C:\Users\ss3626\AppData\Local\Development\ITGP_TextBasedAdventureMk2\TextBasedAdventure\bin\Debug\net10.0\TextBasedAdventure.runtimeconfig.json
+C:\Users\ss3626\AppData\Local\Development\ITGP_TextBasedAdventureMk2\TextBasedAdventure\bin\Debug\net10.0\TextBasedAdventure.dll
+C:\Users\ss3626\AppData\Local\Development\ITGP_TextBasedAdventureMk2\TextBasedAdventure\bin\Debug\net10.0\TextBasedAdventure.pdb
+C:\Users\ss3626\AppData\Local\Development\ITGP_TextBasedAdventureMk2\TextBasedAdventure\obj\Debug\net10.0\TextBasedAdventure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ss3626\AppData\Local\Development\ITGP_TextBasedAdventureMk2\TextBasedAdventure\obj\Debug\net10.0\TextBasedAdventure.AssemblyInfoInputs.cache
+C:\Users\ss3626\AppData\Local\Development\ITGP_TextBasedAdventureMk2\TextBasedAdventure\obj\Debug\net10.0\TextBasedAdventure.AssemblyInfo.cs
+C:\Users\ss3626\AppData\Local\Development\ITGP_TextBasedAdventureMk2\TextBasedAdventure\obj\Debug\net10.0\TextBasedAdventure.csproj.CoreCompileInputs.cache
+C:\Users\ss3626\AppData\Local\Development\ITGP_TextBasedAdventureMk2\TextBasedAdventure\obj\Debug\net10.0\TextBasedAdventure.sourcelink.json
+C:\Users\ss3626\AppData\Local\Development\ITGP_TextBasedAdventureMk2\TextBasedAdventure\obj\Debug\net10.0\TextBasedAdventure.dll
+C:\Users\ss3626\AppData\Local\Development\ITGP_TextBasedAdventureMk2\TextBasedAdventure\obj\Debug\net10.0\refint\TextBasedAdventure.dll
+C:\Users\ss3626\AppData\Local\Development\ITGP_TextBasedAdventureMk2\TextBasedAdventure\obj\Debug\net10.0\TextBasedAdventure.pdb
+C:\Users\ss3626\AppData\Local\Development\ITGP_TextBasedAdventureMk2\TextBasedAdventure\obj\Debug\net10.0\TextBasedAdventure.genruntimeconfig.cache
+C:\Users\ss3626\AppData\Local\Development\ITGP_TextBasedAdventureMk2\TextBasedAdventure\obj\Debug\net10.0\ref\TextBasedAdventure.dll
