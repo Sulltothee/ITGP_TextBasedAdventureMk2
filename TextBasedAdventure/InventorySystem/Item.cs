@@ -167,6 +167,7 @@ namespace TextBasedAdventure.InventorySystem
             Inventory playerInventory = context.playerInventory;
             if (playerInventory.Quantities[(int)ItemNames.GarlicPress] > 0)
             {
+                Console.WriteLine("You crush the garlic with the garlic press, transforming it into crushed garlic");
                 playerInventory.PickUp((int)ItemNames.CrushedGarlic);
                 return true;
             }
@@ -185,6 +186,7 @@ namespace TextBasedAdventure.InventorySystem
             Inventory playerInventory = context.playerInventory;
             if (playerInventory.Quantities[(int)ItemNames.Garlic] > 0)
             {
+                Console.Write("You use the garlic press to crush the garlic, you now have crushed garlic");
                 playerInventory.PickUp((int)ItemNames.CrushedGarlic);
                 playerInventory.Quantities[(int)ItemNames.Garlic]--;
                 return false;
