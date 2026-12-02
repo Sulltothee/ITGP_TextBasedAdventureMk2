@@ -7,15 +7,18 @@ namespace TextBasedAdventure.InventorySystem
     internal class Inventory
     {
         //how many of the corresponding item ID is in the inventory
-        public int[] Quantities { get; set; } = new int[5];
+        public int[] Quantities { get; set; } = new int[10];
+
+        //Whether the item at the index is visible/found
+        public bool[] isVisible = new bool[10];
 
         //The maximum weight the inventoy can contain
         public int weightLimit { get; set; } = 10;
 
         //returns the total weight of the inventory
-        public int CheckWeight()
+        public float CheckWeight()
         {
-            int weightTotal = 0;
+            float weightTotal = 0;
             for (int i = 0; i < Quantities.Length; i++)
             {
                 weightTotal += Item.defaultItems[i].weight * Quantities[i];
@@ -54,17 +57,17 @@ namespace TextBasedAdventure.InventorySystem
         }
 
         //Drops the item if there's at least one in the inventory
-        public Item DropItem(int itemID)
+        public Item? DropItem(int itemID)
         {
             if (Quantities[itemID] > 0)
             {
                 Quantities[itemID]--;
                 return Item.defaultItems[itemID];
             }
-            return new Item("", -1, -1);
+            return null;
         }
 
-        public Item DropItem(string itemName)
+        public Item? DropItem(string itemName)
         {
             for (int i = 0; i < Item.defaultItems.Length; i++)
             {
@@ -74,7 +77,7 @@ namespace TextBasedAdventure.InventorySystem
                 }
             }
 
-            return new Item("", -1, -1);
+            return null;
         }
 
         //Returns the contents of the inventory listed out in a string. 
@@ -112,7 +115,7 @@ namespace TextBasedAdventure.InventorySystem
             return inventoryString;
         }
 
-        //This function allows the player to select an item from 'inventory'. returns the item ID or -1 if it's an invalid selection
+        //This function allows the player to select an item from 'inventory'. returns the item ID or -1 if it's an invalid selection/ the inventory has no items of that type
         public static int SelectItem(Inventory inventory)
         {
             //Prompting and recieving the players input
@@ -144,29 +147,47 @@ namespace TextBasedAdventure.InventorySystem
 
             //if the input is a word, returns the corresponding item ID for the inputted item name (returns -1 if it's not an item name)
             input = input.ToUpper();
+            int returnedInt = -1;
             switch (input)
             {
-                case "1":
                 case "UMBRELLA":
-                    return 0;
+                    returnedInt = 0;
+                    break;
 
-                case "2":
                 case "HEAVY IRON KEY":
-                    return 1;
+                    returnedInt = 1;
+                    break;
 
-                case "3":
+                case "BRASS KEY":
+                    returnedInt = 2;
+                    break;
+
+                case "SILVER KEY":
+                    returnedInt = 3;
+                    break;
+
                 case "BELL STRIKER":
-                    return 2;
+                    returnedInt = 4;
+                    break;
 
-                case "4":
+                case "GARLIC":
+                    returnedInt = 5;
+                    break;
+
+                case "GARLIC PRESS":
+                    returnedInt = 6;
+                    break;
+
                 case "WOODEN BROOM":
-                    return 3;
+                    returnedInt = 7;
+                    break;
 
-                case "5":
                 case "IRON POKER":
-                    return 4;
+                    returnedInt = 8;
+                    break;
 
             }
+            if (returnedInt > -1 && inventory.Quantities[returnedInt] > 0) { return returnedInt; }
             return -1;
         }
     }
