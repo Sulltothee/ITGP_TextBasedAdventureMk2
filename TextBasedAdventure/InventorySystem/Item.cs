@@ -205,7 +205,7 @@ namespace TextBasedAdventure.InventorySystem
         {
             if (context.currentRoomIndex == (int)RoomSystem.Room.roomNames.BasementStairs)
             {
-                RoomSystem.Room.rooms[(int)RoomSystem.Room.roomNames.Lobby].Activate(context);
+                RoomSystem.Room.rooms[(int)RoomSystem.Room.roomNames.HallStairs].Activate(context);
                 return true;
             }
             return base.Use(context);
@@ -224,10 +224,12 @@ namespace TextBasedAdventure.InventorySystem
             if (context.currentRoomIndex == (int)RoomSystem.Room.roomNames.DiningRoom)
             {
                 RoomSystem.Room.rooms[(int)RoomSystem.Room.roomNames.DiningRoom].Activate(context);
+                return false;
             }
             if (context.currentRoomIndex == (int)RoomSystem.Room.roomNames.Lounge)
             {
                 RoomSystem.Room.rooms[(int)RoomSystem.Room.roomNames.Lounge].Activate(context);
+                return false;
             }
             return base.Use(context);
         }

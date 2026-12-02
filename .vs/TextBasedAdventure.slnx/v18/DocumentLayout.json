@@ -30,22 +30,8 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 2,
           "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "TBAGameManager.cs",
-              "DocumentMoniker": "C:\\Users\\rando\\Documents\\GitHub\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\GameManagers\\TBAGameManager.cs",
-              "RelativeDocumentMoniker": "TextBasedAdventure\\GameManagers\\TBAGameManager.cs",
-              "ToolTip": "C:\\Users\\rando\\Documents\\GitHub\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\GameManagers\\TBAGameManager.cs",
-              "RelativeToolTip": "TextBasedAdventure\\GameManagers\\TBAGameManager.cs",
-              "ViewState": "AgIAABcAAAAAAAAAAAA9wF0AAAAnAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-26T15:27:52.545Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
             {
               "$type": "Document",
               "DocumentIndex": 1,
@@ -54,7 +40,7 @@
               "RelativeDocumentMoniker": "TextBasedAdventure\\InventorySystem\\Item.cs",
               "ToolTip": "C:\\Users\\rando\\Documents\\GitHub\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\InventorySystem\\Item.cs",
               "RelativeToolTip": "TextBasedAdventure\\InventorySystem\\Item.cs",
-              "ViewState": "AgIAAMEAAAAAAAAAAAAAAOUAAABLAAAAAAAAAA==",
+              "ViewState": "AgIAALIAAAAAAAAAAAA6wOcAAAAdAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-26T15:51:33.13Z",
               "EditorCaption": "",
@@ -82,9 +68,23 @@
               "RelativeDocumentMoniker": "TextBasedAdventure\\RoomSystem.cs",
               "ToolTip": "C:\\Users\\rando\\Documents\\GitHub\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\RoomSystem.cs",
               "RelativeToolTip": "TextBasedAdventure\\RoomSystem.cs",
-              "ViewState": "AgIAAAMBAAAAAAAAAADwvy4BAAANAAAAAAAAAA==",
+              "ViewState": "AgIAAFwBAAAAAAAAAAAQwLEBAAA8AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-01T23:50:27.303Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "TBAGameManager.cs",
+              "DocumentMoniker": "C:\\Users\\rando\\Documents\\GitHub\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\GameManagers\\TBAGameManager.cs",
+              "RelativeDocumentMoniker": "TextBasedAdventure\\GameManagers\\TBAGameManager.cs",
+              "ToolTip": "C:\\Users\\rando\\Documents\\GitHub\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\GameManagers\\TBAGameManager.cs",
+              "RelativeToolTip": "TextBasedAdventure\\GameManagers\\TBAGameManager.cs",
+              "ViewState": "AgIAAF0AAAAAAAAAAAAAwIkAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T15:27:52.545Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },

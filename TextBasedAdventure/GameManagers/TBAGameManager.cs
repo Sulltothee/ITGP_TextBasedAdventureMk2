@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.Runtime.InteropServices;
 using System.Text;
 using static TextBasedAdventure.RoomSystem;
 
@@ -30,7 +32,7 @@ namespace TextBasedAdventure.GameManagers
         //While this is true the game continues
         public bool playing = true;
 
-        //The actual game
+        //The game loop
         public void Play()
         {
             while (playing)
@@ -96,6 +98,45 @@ namespace TextBasedAdventure.GameManagers
         {
             playerInventory.DropItem(itemIndex);
             RoomSystem.Room.rooms[currentRoomIndex].roomInventory.TryPickUp(itemIndex);
+        }
+
+        //makes the player take damage
+        public void TakeDamage(int damage)
+        {
+            playerLife-= damage;
+            if(playerLife <= 0)
+            {
+                CheckHealth();
+                playing = false;
+            }
+        }
+
+        //Outputs the player's health status
+        public void CheckHealth()
+        {
+            if(playerLife < 0) { playerLife = 0; }  
+            switch(playerLife)
+            {
+                case 3:
+                    Console.WriteLine("You have 0/3 injuries, you feel fine.");
+                    break;
+
+                case 2:
+                    Console.WriteLine("You have 1/3 injuries, you're struggling but still able to continue.");
+                    break; 
+                
+                case 1:
+                    Console.WriteLine("You have 2/3 injuries, you feel very hurt. You're on your last legs.");
+                    break;
+
+                case 0:
+                    Console.WriteLine("You have 3/3 injuries. you are dead");
+                    break;
+
+                default:
+                    Console.WriteLine($"you can take {playerLife} more injuries. You feel exceedingly well");
+                    break;
+            }
         }
     }
 }
