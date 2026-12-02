@@ -30,6 +30,8 @@ namespace TextBasedAdventure
             //A description of this room
             public string description = "";
 
+            //allows for easier use of room IDs
+            public enum roomNames {Lobby, BasementStairs, Basement, DiningRoom, Kitchen, Lounge, HallStairs, UpperHall, BellTower, Study }
 
             //Selection allows the choice to be made elsewhere to reduce copied code.
             public virtual void Process(TBAGameManager context, int selection = -1)
@@ -168,6 +170,215 @@ namespace TextBasedAdventure
                 Console.WriteLine($"in the room there's {roomInventory.GetInventoryString(false)}");
             }
 
+            //"Activates" the room. every room which can be interacted with is just turned on/ off so this reduces the need to cast
+            public virtual void Activate(TBAGameManager context)
+            {
+
+            }
+
+        }
+
+        ///The following are the unique classes for each room
+        public class Lobby : Room
+        {
+
+            public bool lightsOnUpstairs = false;
+
+            public Lobby()
+            {
+                name = "Lobby";
+
+                roomInventory.TryPickUp(new int[] { 0, 1, 8 });
+                roomInventory.isVisible[0] = false; roomInventory.isVisible[1] = false; roomInventory.isVisible[2] = false;
+
+                connectionNames = new string[] { "Hall Stairs", "Lounge", "Dining Room", "Basement Stairs (locked)" };
+                connectionRoomIndexes = new int[] { 6, 5, 3, 1 };
+
+                description = "The centre of the floor is tiled in black and white diamonds and a red carpet runs round the edge of the room. An assortment of vases and occasional tables are placed strategically around the room along with a hat stand.\n";
+            }
+
+            public override void Activate(TBAGameManager context)
+            {
+                lightsOnUpstairs = true;
+            }
+
+        }
+
+        public class BasementStairs : Room
+        {
+            public bool doorLocked = true;
+
+            public BasementStairs()
+            {
+                name = "Basement Stairs";
+
+                connectionNames = new string[] { "Basement", "Lobby" };
+                connectionRoomIndexes = new int[] { 2, 0 };
+
+                description = "Bare wooden steps lead down into the area below the house.  A faint but odd smell hints at mold or worse.\n";
+            }
+
+            public override void Activate(TBAGameManager context)
+            {
+                doorLocked = false;
+            }
+        }
+
+        public class Basement : Room
+        {
+            bool isBatThere = true;
+
+            public Basement()
+            {
+                name = "Basement";
+
+                connectionNames = new string[] { "Basement Stairs" };
+                connectionRoomIndexes = new int[] { 1 };
+
+                roomInventory.TryPickUp(4);
+                roomInventory.isVisible[4] = true;
+
+                description = "Crumbling and dusty boxes are piled in the corners of the basement.  There is a strong smell of damp and guano.";
+            }
+        }
+
+        public class DiningRoom : Room
+        {
+
+            public DiningRoom()
+            {
+                name = "Dining Room";
+
+                connectionNames = new string[] { "Kitchen", "Lobby" };
+                connectionRoomIndexes = new int[] { 4, 0 };
+
+                roomInventory.TryPickUp(9);
+
+                description = "A fine mahogany table and chairs dominates the centre of the room, but the lustre has faded from the varnish and the upholstery seems moth-eaten.";
+            }
+
+            public bool fireplaceLit = false;
+
+            public override void Activate(TBAGameManager context)
+            {
+                fireplaceLit = true;
+            }
+        }
+
+        public class Kitchen : Room
+        {
+            public Kitchen()
+            {
+                name = "Kitchen";
+
+                connectionNames = new string[] { "Dining Room" };
+                connectionRoomIndexes = new int[] { 3 };
+
+                roomInventory.TryPickUp(new int[] { 5, 6 });
+
+                description = "Many fine meals may have been cooked here in the past, but it would need a good clean before it would be safe to do so again.";
+            }
+        }
+
+        public class Lounge : Room
+        { 
+
+            public Lounge()
+            {
+                name = "Lounge";
+
+                connectionNames = new string[] { "Lobby" };
+                connectionRoomIndexes = new int[] { 0 };
+
+                roomInventory.TryPickUp(2);
+
+                description = "Heavy drapes cover the windows in this room, and behind them the shutters appear to have been painted closed.";
+            }
+
+            public bool fireplaceLit = false;
+
+            public override void Activate(TBAGameManager context)
+            {
+                fireplaceLit = true;
+            }
+
+            /* public override bool Search(ref int playerLife, InventorySystem.Inventory playerInventory)
+            {
+                if (fireplaceLit) { return base.Search(ref playerLife, playerInventory); }
+                else
+                {
+                    Console.WriteLine(FixtureDescription(playerInventory));
+                    return false;
+                }
+            } */
+        }
+
+        public class HallStairs : Room
+        {
+            public HallStairs()
+            {
+                name = "Hall Stairs";
+
+                connectionNames = new string[] { "Lobby", "Upper Hall" };
+                connectionRoomIndexes = new int[] { 0, 7 };
+
+                description = "A carpeted staircase heads upwards to the first floor of the house.";
+            }
+        }
+
+        public class UpperHall : Room
+        {
+            public UpperHall()
+            {
+                name = "Upper Hall";
+
+                connectionNames = new string[] { "Hall Stairs", "Bell Tower", "Study" };
+                connectionRoomIndexes = new int[] { 6, 8, 9 };
+
+                description = "Hanging in the center of this upper room of the house is a huge bronze bell.";
+            }
+        }
+
+        public class BellTower : Room
+        {
+            public bool doorLocked = true;
+
+            public BellTower()
+            {
+                name = "Bell Tower";
+
+                connectionNames = new string[] { "Upper Hall" };
+                connectionRoomIndexes = new int[] { 7 };
+
+                description = "Hanging in the center of this upper room of the house is a huge bronze bell.";
+            }
+
+            public override void Activate(TBAGameManager context)
+            {
+                doorLocked = false;
+            }
+        }
+
+        public class Study : Room
+        {
+            public bool doorLocked = true;
+
+            public Study()
+            {
+                name = "Study";
+
+                connectionNames = new string[] { "Upper Hall" };
+                connectionRoomIndexes = new int[] { 7 };
+
+                roomInventory.TryPickUp(3);
+
+                description = "Bookshelves line the walls and a large desk is placed between three imposing chairs.  The desk is covered in a mess of old stationary.";
+            }
+
+            public override void Activate(TBAGameManager context)
+            {
+                doorLocked = false;
+            }
         }
     }
 }

@@ -56,6 +56,28 @@ namespace TextBasedAdventure.InventorySystem
             return TryPickUp(new Item(itemID));
         }
 
+        //Picks up multiple item IDs
+        public bool TryPickUp(int[] itemIDs)
+        {
+            for (int i = 0; i < itemIDs.Length; i++)
+            {
+                if (!TryPickUp(itemIDs[i]))
+                {
+                    for (int k = i-1; k > -1; k--)
+                    {
+                        DropItem(itemIDs[k]);
+                    }
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        public void PickUp(int itemID)
+        {
+            Quantities[itemID]++;
+        }
+
         //Drops the item if there's at least one in the inventory
         public Item? DropItem(int itemID)
         {

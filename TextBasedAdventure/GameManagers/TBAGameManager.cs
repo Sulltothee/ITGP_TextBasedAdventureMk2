@@ -5,6 +5,7 @@ using static TextBasedAdventure.RoomSystem;
 
 namespace TextBasedAdventure.GameManagers
 {
+    //The game manager for the text based adventure (abbreviated to TBA)
     internal class TBAGameManager
     {
         //Singleton stuff
@@ -27,7 +28,7 @@ namespace TextBasedAdventure.GameManagers
         public int playerLife { get; set; } = 3;
 
         //While this is true the game continues
-        bool playing = true;
+        public bool playing = true;
 
         //The actual game
         public void Play()
@@ -80,8 +81,7 @@ namespace TextBasedAdventure.GameManagers
                     case "3":
                     case "DROP":
                     case "DROP ITEM":
-                        playerInventory.DropItem(itemIndex);
-                        RoomSystem.Room.rooms[currentRoomIndex].roomInventory.TryPickUp(itemIndex);
+                        playerDropItem(itemIndex);
                         break;
 
                     default:
@@ -89,6 +89,13 @@ namespace TextBasedAdventure.GameManagers
                         break;
                 }
             }
+        }
+
+        //Makes the player drop an item
+        public void playerDropItem(int itemIndex)
+        {
+            playerInventory.DropItem(itemIndex);
+            RoomSystem.Room.rooms[currentRoomIndex].roomInventory.TryPickUp(itemIndex);
         }
     }
 }
