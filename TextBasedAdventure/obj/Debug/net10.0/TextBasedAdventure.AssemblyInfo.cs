@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TextBasedAdventure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9f0d102d90a3536f7dd4d2fc51e9abbb57b9f677")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fd8982b97a47acc106c3ff50bd6d75c795e37424")]
 [assembly: System.Reflection.AssemblyProductAttribute("TextBasedAdventure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TextBasedAdventure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

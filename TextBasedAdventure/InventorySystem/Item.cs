@@ -65,7 +65,7 @@ namespace TextBasedAdventure.InventorySystem
         //Uses the item, doesn't do anything by default, return value is true if the item should be disposed of
         public virtual bool Use(TBAGameManager context)
         {
-            Console.WriteLine("Nothing happened");
+            Console.WriteLine("\nNothing happened");
             return false;
         }
 
@@ -146,7 +146,7 @@ namespace TextBasedAdventure.InventorySystem
             if (context.currentRoomIndex == (int)RoomSystem.Room.roomNames.BellTower)
             {
                 //Winning the game
-                Console.WriteLine("You escape the haunted manor, you have won");
+                Console.WriteLine("\nYou strike the bell, it rings loud and clear. you have won");
                 context.playing = false;
                 return true;
             }
@@ -167,7 +167,7 @@ namespace TextBasedAdventure.InventorySystem
             Inventory playerInventory = context.playerInventory;
             if (playerInventory.Quantities[(int)ItemNames.GarlicPress] > 0)
             {
-                Console.WriteLine("You crush the garlic with the garlic press, transforming it into crushed garlic");
+                Console.WriteLine("\nYou crush the garlic with the garlic press, transforming it into crushed garlic");
                 playerInventory.PickUp((int)ItemNames.CrushedGarlic);
                 return true;
             }
@@ -186,7 +186,7 @@ namespace TextBasedAdventure.InventorySystem
             Inventory playerInventory = context.playerInventory;
             if (playerInventory.Quantities[(int)ItemNames.Garlic] > 0)
             {
-                Console.Write("You use the garlic press to crush the garlic, you now have crushed garlic");
+                Console.Write("\nYou use the garlic press to crush the garlic, you now have crushed garlic");
                 playerInventory.PickUp((int)ItemNames.CrushedGarlic);
                 playerInventory.Quantities[(int)ItemNames.Garlic]--;
                 return false;

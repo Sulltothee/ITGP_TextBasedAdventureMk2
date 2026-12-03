@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Text;
+using TextBasedAdventure.InventorySystem;
 using static TextBasedAdventure.RoomSystem;
 
 namespace TextBasedAdventure.GameManagers
@@ -49,17 +50,20 @@ namespace TextBasedAdventure.GameManagers
             //Displays no options if the player's inventory is empty
             if (playerInventory.CheckWeight() <= 0)
             {
-                Console.WriteLine("Your inventory is empty"); return;
+                Console.WriteLine("\nYour inventory is empty"); return;
             }
+
+            //Outputs the weight
+            Console.WriteLine($"\nYou're inventory weighs {playerInventory.CheckWeight()}kg / {playerInventory.weightLimit}kg");
 
             //Allows the player to select an item from their inventory
             int itemIndex = InventorySystem.Inventory.SelectItem(playerInventory);
 
             //returns if the item selection is invalid
-            if (itemIndex < 0) { Console.WriteLine("Invalid selection"); return; }
+            if (itemIndex < 0) { Console.WriteLine("\nInvalid selection"); return; }
 
             //Decide whether to use, inspect or drop the selected item
-            Console.WriteLine($"you have selected the {InventorySystem.Item.defaultItems[itemIndex].name} \nwould you like to: \n[1] Use it, [2] Inspect it, [3] Drop it");
+            Console.WriteLine($"\nyou have selected the {InventorySystem.Item.defaultItems[itemIndex].name} \nwould you like to: \n[1] Use it, [2] Inspect it, [3] Drop it\n");
             string? input = Console.ReadLine().ToUpper();
             if (input != null)
             {
@@ -69,7 +73,10 @@ namespace TextBasedAdventure.GameManagers
                     case "1":
                     case "USE IT":
                     case "USE":
-                        InventorySystem.Item.defaultItems[itemIndex].Use(this);
+                        if (InventorySystem.Item.defaultItems[itemIndex].Use(this))
+                        {
+                            playerInventory.Quantities[itemIndex]--;
+                        }
                         break;
 
                     //Inspecting the item
@@ -96,6 +103,7 @@ namespace TextBasedAdventure.GameManagers
         //Makes the player drop an item
         public void playerDropItem(int itemIndex)
         {
+            Console.WriteLine($"\nYou drop the {Item.defaultItems[itemIndex].name}");
             playerInventory.DropItem(itemIndex);
             RoomSystem.Room.rooms[currentRoomIndex].roomInventory.TryPickUp(itemIndex);
         }
