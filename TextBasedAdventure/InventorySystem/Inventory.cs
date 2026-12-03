@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Reflection.Metadata.Ecma335;
 using System.Text;
 
 namespace TextBasedAdventure.InventorySystem
@@ -10,7 +11,7 @@ namespace TextBasedAdventure.InventorySystem
         public int[] Quantities { get; set; } = new int[10];
 
         //Whether the item at the index is visible/found
-        public bool[] isVisible = new bool[10];
+        public bool[] isHidden = new bool[10];
 
         //The maximum weight the inventoy can contain
         public int weightLimit { get; set; } = 10;
@@ -113,8 +114,8 @@ namespace TextBasedAdventure.InventorySystem
 
             for (int i = 0; i < Item.defaultItems.Length; i++)
             {
-                //Skips over items with 0 of them in the inventory
-                if (Quantities[i] > 0)
+                //Skips over items with 0 of them in the inventory or that are hidden
+                if (Quantities[i] > 0 && !isHidden[i])
                 {
                     //Adds an input indicator to show the player what to input to select the item. only used when selecting items
                     if (displaySelectionNumbers)
@@ -154,7 +155,7 @@ namespace TextBasedAdventure.InventorySystem
                 int foundItems = 0;
                 for (int i = 0; i < inventory.Quantities.Length; i++)
                 {
-                    if (inventory.Quantities[i] > 0)
+                    if (inventory.Quantities[i] > 0 && !inventory.isHidden[i])
                     {
                         foundItems++;
                         if (foundItems == intInput)
@@ -200,12 +201,16 @@ namespace TextBasedAdventure.InventorySystem
                     returnedInt = 6;
                     break;
 
-                case "WOODEN BROOM":
+                case "CRUSHED GARLIC":
                     returnedInt = 7;
                     break;
 
-                case "IRON POKER":
+                case "WOODEN BROOM":
                     returnedInt = 8;
+                    break;
+
+                case "IRON POKER":
+                    returnedInt = 9;
                     break;
 
             }

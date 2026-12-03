@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using TextBasedAdventure.GameManagers;
+using TextBasedAdventure.InventorySystem;
 
 namespace TextBasedAdventure
 {
@@ -51,7 +52,8 @@ namespace TextBasedAdventure
                 //Collects new input if none has been recieved this turn. otherwise uses the premade input
                 if (selection == "")
                 {
-                    Console.WriteLine("\nWhat would you like to do? \n[1] Move \n[2] View inventory \n[3] Pick up item \n[4] Search the room\n[5] Check your health");
+                    Console.WriteLine("You are in the " + name + ". " + description);
+                    Console.WriteLine("\nWhat would you like to do? \n[1] Move \n[2] View inventory \n[3] Pick up item \n[4] Search the room\n[5] Check your health\n");
                     selection = Console.ReadLine()?.ToUpper();
                 }
 
@@ -154,7 +156,7 @@ namespace TextBasedAdventure
             //Checks if you can move from this room to the one at the index. Don't know if this'll be used
             bool CheckMovement(TBAGameManager context,int otherRoomIndex)
             {
-                return (CanMoveFrom(context) && rooms[otherRoomIndex].CanMoveTo(context));
+                return (CanMoveFrom(context) && rooms[connectionRoomIndexes[otherRoomIndex]].CanMoveTo(context));
             }
 
             //Checks if you can move to this room
@@ -172,8 +174,24 @@ namespace TextBasedAdventure
             //Picking up an item from this room
             public virtual void PickUpItem(TBAGameManager context)
             {
+                //Displays no options if the room's inventory appears empty
+                bool inventoryEmpty = true;
+                for (int i = 0; i < roomInventory.Quantities.Length && inventoryEmpty; i++)
+                {
+                    if (roomInventory.Quantities[i] > 0 && !roomInventory.isHidden[i])
+                    {
+                        inventoryEmpty = false;
+                    }
+                }
+                if (inventoryEmpty)
+                {
+                    Console.WriteLine("\nThe room appears empty");
+                    return;
+                }
+                
+
                 //fetch information about revealed items
-                Console.WriteLine($"in the room there's {roomInventory.GetInventoryString(true)}");
+                Console.WriteLine($"\nin the room there's {roomInventory.GetInventoryString(true)}");
 
                 //Selects and attempts to pick up an item from the item
                 int itemIndex = InventorySystem.Inventory.SelectItem(roomInventory);
@@ -181,6 +199,8 @@ namespace TextBasedAdventure
                 {
                     if (context.playerInventory.TryPickUp(itemIndex))
                     {
+                        //Picking up the item
+                        Console.WriteLine($"\nyou pick up the {Item.defaultItems[itemIndex].name}");
                         roomInventory.DropItem(itemIndex);
                         return;
                     }
@@ -192,11 +212,11 @@ namespace TextBasedAdventure
             //Communicates all the items in the room, some rooms output their fixtures in the overrides
             public virtual void Search(TBAGameManager context)
             {
-                for (int i = 0; i < roomInventory.isVisible.Length; i++)
+                for (int i = 0; i < roomInventory.isHidden.Length; i++)
                 {
-                    roomInventory.isVisible[i] = true;
+                    roomInventory.isHidden[i] = false;
                 }
-                Console.WriteLine($"in the room there's {roomInventory.GetInventoryString(false)}");
+                Console.WriteLine($"\nin the room there's {roomInventory.GetInventoryString(false)}");
             }
 
             //"Activates" the room. every room which can be interacted with is just turned on/ off so this reduces the need to cast
@@ -215,8 +235,8 @@ namespace TextBasedAdventure
             {
                 name = "Lobby";
 
-                roomInventory.TryPickUp(new int[] { 0, 1, 8 });
-                roomInventory.isVisible[0] = false; roomInventory.isVisible[1] = false; roomInventory.isVisible[2] = false;
+                roomInventory.TryPickUp(new int[] { (int)Item.ItemNames.Umbrella, (int)Item.ItemNames.HeavyIronKey, (int)Item.ItemNames.WoodenBroom });
+                roomInventory.isHidden[(int)Item.ItemNames.HeavyIronKey] = true;;
 
                 connectionNames = new string[] { "Hall Stairs", "Lounge", "Dining Room", "Basement Stairs" };
                 connectionRoomIndexes = new int[] { 6, 5, 3, 1 };
@@ -294,8 +314,8 @@ namespace TextBasedAdventure
                 connectionNames = new string[] { "Basement Stairs" };
                 connectionRoomIndexes = new int[] { 1 };
 
-                roomInventory.TryPickUp(4);
-                roomInventory.isVisible[4] = true;
+                roomInventory.TryPickUp((int)Item.ItemNames.BellStriker);
+                roomInventory.isHidden[4] = true;
 
                 description = "Crumbling and dusty boxes are piled in the corners of the basement.  There is a strong smell of damp and guano.";
             }
@@ -332,7 +352,7 @@ namespace TextBasedAdventure
                 connectionNames = new string[] { "Kitchen", "Lobby" };
                 connectionRoomIndexes = new int[] { 4, 0 };
 
-                roomInventory.TryPickUp(9);
+                roomInventory.TryPickUp((int)Item.ItemNames.IronPoker);
 
                 description = "A fine mahogany table and chairs dominates the centre of the room, but the lustre has faded from the varnish and the upholstery seems moth-eaten.";
             }
@@ -365,7 +385,8 @@ namespace TextBasedAdventure
                 connectionNames = new string[] { "Dining Room" };
                 connectionRoomIndexes = new int[] { 3 };
 
-                roomInventory.TryPickUp(new int[] { 5, 6 });
+                roomInventory.TryPickUp(new int[] { (int)Item.ItemNames.Garlic, (int)Item.ItemNames.GarlicPress });
+                roomInventory.isHidden[(int)Item.ItemNames.GarlicPress] = true;
 
                 description = "Many fine meals may have been cooked here in the past, but it would need a good clean before it would be safe to do so again.";
             }
@@ -381,7 +402,8 @@ namespace TextBasedAdventure
                 connectionNames = new string[] { "Lobby" };
                 connectionRoomIndexes = new int[] { 0 };
 
-                roomInventory.TryPickUp(2);
+                roomInventory.TryPickUp((int)Item.ItemNames.BrassKey);
+                roomInventory.isHidden[(int)Item.ItemNames.BrassKey] = true;
 
                 description = "Heavy drapes cover the windows in this room, and behind them the shutters appear to have been painted closed.";
             }
@@ -495,7 +517,8 @@ namespace TextBasedAdventure
                 connectionNames = new string[] { "Upper Hall" };
                 connectionRoomIndexes = new int[] { 7 };
 
-                roomInventory.TryPickUp(3);
+                roomInventory.TryPickUp((int)Item.ItemNames.SilverKey);
+                roomInventory.isHidden[(int)Item.ItemNames.SilverKey] = true;
 
                 description = "Bookshelves line the walls and a large desk is placed between three imposing chairs.  The desk is covered in a mess of old stationary.";
             }

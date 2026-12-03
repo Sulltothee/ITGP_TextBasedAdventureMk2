@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\rando\\Documents\\GitHub\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\TextBasedAdventure.csproj": {}
+    "C:\\Users\\ss3626\\AppData\\Local\\Development\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\TextBasedAdventure.csproj": {}
   },
   "projects": {
-    "C:\\Users\\rando\\Documents\\GitHub\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\TextBasedAdventure.csproj": {
+    "C:\\Users\\ss3626\\AppData\\Local\\Development\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\TextBasedAdventure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\rando\\Documents\\GitHub\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\TextBasedAdventure.csproj",
+        "projectUniqueName": "C:\\Users\\ss3626\\AppData\\Local\\Development\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\TextBasedAdventure.csproj",
         "projectName": "TextBasedAdventure",
-        "projectPath": "C:\\Users\\rando\\Documents\\GitHub\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\TextBasedAdventure.csproj",
-        "packagesPath": "C:\\Users\\rando\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\rando\\Documents\\GitHub\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\obj\\",
+        "projectPath": "C:\\Users\\ss3626\\AppData\\Local\\Development\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\TextBasedAdventure.csproj",
+        "packagesPath": "C:\\Users\\ss3626\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\ss3626\\AppData\\Local\\Development\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\rando\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\ss3626\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -26,11 +26,11 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net10.0": {
-            "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {}
           }
@@ -45,11 +45,10 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "11.0.100"
+        "SdkAnalysisLevel": "10.0.100"
       },
       "frameworks": {
         "net10.0": {
-          "framework": "net10.0",
           "targetAlias": "net10.0",
           "imports": [
             "net461",
@@ -67,7 +66,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.115/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",

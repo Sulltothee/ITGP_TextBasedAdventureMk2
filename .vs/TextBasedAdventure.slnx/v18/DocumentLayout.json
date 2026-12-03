@@ -1,26 +1,26 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\rando\\Documents\\GitHub\\ITGP_TextBasedAdventureMk2\\",
+  "WorkspaceRootPath": "C:\\Users\\ss3626\\AppData\\Local\\Development\\ITGP_TextBasedAdventureMk2\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A8F255E8-870A-8E19-7043-1B57DC56943A}|TextBasedAdventure\\TextBasedAdventure.csproj|c:\\users\\rando\\documents\\github\\itgp_textbasedadventuremk2\\textbasedadventure\\inventorysystem\\item.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A8F255E8-870A-8E19-7043-1B57DC56943A}|TextBasedAdventure\\TextBasedAdventure.csproj|solutionrelative:textbasedadventure\\inventorysystem\\item.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A8F255E8-870A-8E19-7043-1B57DC56943A}|TextBasedAdventure\\TextBasedAdventure.csproj|c:\\users\\rando\\documents\\github\\itgp_textbasedadventuremk2\\textbasedadventure\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A8F255E8-870A-8E19-7043-1B57DC56943A}|TextBasedAdventure\\TextBasedAdventure.csproj|solutionrelative:textbasedadventure\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A8F255E8-870A-8E19-7043-1B57DC56943A}|TextBasedAdventure\\TextBasedAdventure.csproj|c:\\users\\rando\\documents\\github\\itgp_textbasedadventuremk2\\textbasedadventure\\roomsystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{A8F255E8-870A-8E19-7043-1B57DC56943A}|TextBasedAdventure\\TextBasedAdventure.csproj|c:\\users\\ss3626\\appdata\\local\\development\\itgp_textbasedadventuremk2\\textbasedadventure\\roomsystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A8F255E8-870A-8E19-7043-1B57DC56943A}|TextBasedAdventure\\TextBasedAdventure.csproj|solutionrelative:textbasedadventure\\roomsystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A8F255E8-870A-8E19-7043-1B57DC56943A}|TextBasedAdventure\\TextBasedAdventure.csproj|c:\\users\\rando\\documents\\github\\itgp_textbasedadventuremk2\\textbasedadventure\\inventorysystem\\inventory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A8F255E8-870A-8E19-7043-1B57DC56943A}|TextBasedAdventure\\TextBasedAdventure.csproj|solutionrelative:textbasedadventure\\inventorysystem\\inventory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A8F255E8-870A-8E19-7043-1B57DC56943A}|TextBasedAdventure\\TextBasedAdventure.csproj|c:\\users\\ss3626\\appdata\\local\\development\\itgp_textbasedadventuremk2\\textbasedadventure\\gamemanagers\\tbagamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A8F255E8-870A-8E19-7043-1B57DC56943A}|TextBasedAdventure\\TextBasedAdventure.csproj|solutionrelative:textbasedadventure\\gamemanagers\\tbagamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A8F255E8-870A-8E19-7043-1B57DC56943A}|TextBasedAdventure\\TextBasedAdventure.csproj|c:\\users\\rando\\documents\\github\\itgp_textbasedadventuremk2\\textbasedadventure\\gamemanagers\\tbagamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A8F255E8-870A-8E19-7043-1B57DC56943A}|TextBasedAdventure\\TextBasedAdventure.csproj|solutionrelative:textbasedadventure\\gamemanagers\\tbagamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A8F255E8-870A-8E19-7043-1B57DC56943A}|TextBasedAdventure\\TextBasedAdventure.csproj|c:\\users\\ss3626\\appdata\\local\\development\\itgp_textbasedadventuremk2\\textbasedadventure\\inventorysystem\\item.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A8F255E8-870A-8E19-7043-1B57DC56943A}|TextBasedAdventure\\TextBasedAdventure.csproj|solutionrelative:textbasedadventure\\inventorysystem\\item.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A8F255E8-870A-8E19-7043-1B57DC56943A}|TextBasedAdventure\\TextBasedAdventure.csproj|c:\\users\\ss3626\\appdata\\local\\development\\itgp_textbasedadventuremk2\\textbasedadventure\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A8F255E8-870A-8E19-7043-1B57DC56943A}|TextBasedAdventure\\TextBasedAdventure.csproj|solutionrelative:textbasedadventure\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A8F255E8-870A-8E19-7043-1B57DC56943A}|TextBasedAdventure\\TextBasedAdventure.csproj|c:\\users\\ss3626\\appdata\\local\\development\\itgp_textbasedadventuremk2\\textbasedadventure\\inventorysystem\\inventory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A8F255E8-870A-8E19-7043-1B57DC56943A}|TextBasedAdventure\\TextBasedAdventure.csproj|solutionrelative:textbasedadventure\\inventorysystem\\inventory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -30,77 +30,72 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 2,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "Item.cs",
-              "DocumentMoniker": "C:\\Users\\rando\\Documents\\GitHub\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\InventorySystem\\Item.cs",
+              "DocumentMoniker": "C:\\Users\\ss3626\\AppData\\Local\\Development\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\InventorySystem\\Item.cs",
               "RelativeDocumentMoniker": "TextBasedAdventure\\InventorySystem\\Item.cs",
-              "ToolTip": "C:\\Users\\rando\\Documents\\GitHub\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\InventorySystem\\Item.cs",
+              "ToolTip": "C:\\Users\\ss3626\\AppData\\Local\\Development\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\InventorySystem\\Item.cs",
               "RelativeToolTip": "TextBasedAdventure\\InventorySystem\\Item.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAALwAAABrAAAAAAAAAA==",
+              "ViewState": "AgIAAF4AAAAAAAAAAAAnwHEAAAAlAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-26T15:51:33.13Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\rando\\Documents\\GitHub\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\Program.cs",
-              "RelativeDocumentMoniker": "TextBasedAdventure\\Program.cs",
-              "ToolTip": "C:\\Users\\rando\\Documents\\GitHub\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\Program.cs",
-              "RelativeToolTip": "TextBasedAdventure\\Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAABfAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-26T15:31:23.179Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "RoomSystem.cs",
-              "DocumentMoniker": "C:\\Users\\rando\\Documents\\GitHub\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\RoomSystem.cs",
-              "RelativeDocumentMoniker": "TextBasedAdventure\\RoomSystem.cs",
-              "ToolTip": "C:\\Users\\rando\\Documents\\GitHub\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\RoomSystem.cs",
-              "RelativeToolTip": "TextBasedAdventure\\RoomSystem.cs",
-              "ViewState": "AgIAANcAAAAAAAAAAAAowLEBAAA8AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-01T23:50:27.303Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "TBAGameManager.cs",
-              "DocumentMoniker": "C:\\Users\\rando\\Documents\\GitHub\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\GameManagers\\TBAGameManager.cs",
-              "RelativeDocumentMoniker": "TextBasedAdventure\\GameManagers\\TBAGameManager.cs",
-              "ToolTip": "C:\\Users\\rando\\Documents\\GitHub\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\GameManagers\\TBAGameManager.cs",
-              "RelativeToolTip": "TextBasedAdventure\\GameManagers\\TBAGameManager.cs",
-              "ViewState": "AgIAAF0AAAAAAAAAAAAAwIkAAAAaAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-26T15:27:52.545Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\ss3626\\AppData\\Local\\Development\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\Program.cs",
+              "RelativeDocumentMoniker": "TextBasedAdventure\\Program.cs",
+              "ToolTip": "C:\\Users\\ss3626\\AppData\\Local\\Development\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\Program.cs",
+              "RelativeToolTip": "TextBasedAdventure\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAABfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T15:31:23.179Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "RoomSystem.cs",
+              "DocumentMoniker": "C:\\Users\\ss3626\\AppData\\Local\\Development\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\RoomSystem.cs",
+              "RelativeDocumentMoniker": "TextBasedAdventure\\RoomSystem.cs",
+              "ToolTip": "C:\\Users\\ss3626\\AppData\\Local\\Development\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\RoomSystem.cs",
+              "RelativeToolTip": "TextBasedAdventure\\RoomSystem.cs",
+              "ViewState": "AgIAAJMAAAAAAAAAAAApwAgCAABNAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T23:50:27.303Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "TBAGameManager.cs",
+              "DocumentMoniker": "C:\\Users\\ss3626\\AppData\\Local\\Development\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\GameManagers\\TBAGameManager.cs",
+              "RelativeDocumentMoniker": "TextBasedAdventure\\GameManagers\\TBAGameManager.cs",
+              "ToolTip": "C:\\Users\\ss3626\\AppData\\Local\\Development\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\GameManagers\\TBAGameManager.cs",
+              "RelativeToolTip": "TextBasedAdventure\\GameManagers\\TBAGameManager.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAQwAAAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T15:27:52.545Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
               "Title": "Inventory.cs",
-              "DocumentMoniker": "C:\\Users\\rando\\Documents\\GitHub\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\InventorySystem\\Inventory.cs",
+              "DocumentMoniker": "C:\\Users\\ss3626\\AppData\\Local\\Development\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\InventorySystem\\Inventory.cs",
               "RelativeDocumentMoniker": "TextBasedAdventure\\InventorySystem\\Inventory.cs",
-              "ToolTip": "C:\\Users\\rando\\Documents\\GitHub\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\InventorySystem\\Inventory.cs",
+              "ToolTip": "C:\\Users\\ss3626\\AppData\\Local\\Development\\ITGP_TextBasedAdventureMk2\\TextBasedAdventure\\InventorySystem\\Inventory.cs",
               "RelativeToolTip": "TextBasedAdventure\\InventorySystem\\Inventory.cs",
-              "ViewState": "AgIAACgAAAAAAAAAAAAcwE0AAAAhAAAAAAAAAA==",
+              "ViewState": "AgIAAFsAAAAAAAAAAAAEwHUAAAAyAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-26T15:51:34.508Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
+              "EditorCaption": ""
             }
           ]
         }

@@ -39,7 +39,7 @@ namespace TextBasedAdventure.InventorySystem
         {
             name = defaultItems[itemID].name;
             weight = defaultItems[itemID].weight;
-            itemID = defaultItems[itemID].itemID;
+            this.itemID = defaultItems[itemID].itemID;
             initialDescription = defaultItems[itemID].initialDescription;
             examinedDescription = defaultItems[itemID].initialDescription;
         }

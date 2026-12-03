@@ -49,7 +49,7 @@ namespace TextBasedAdventure.GameManagers
             //Displays no options if the player's inventory is empty
             if (playerInventory.CheckWeight() <= 0)
             {
-                Console.WriteLine("Your inventory is empty");
+                Console.WriteLine("Your inventory is empty"); return;
             }
 
             //Allows the player to select an item from their inventory
@@ -114,7 +114,8 @@ namespace TextBasedAdventure.GameManagers
         //Outputs the player's health status
         public void CheckHealth()
         {
-            if(playerLife < 0) { playerLife = 0; }  
+            if(playerLife < 0) { playerLife = 0; }
+            Console.WriteLine();
             switch(playerLife)
             {
                 case 3:
