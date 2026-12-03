@@ -7,16 +7,24 @@ namespace TextBasedAdventure.InventorySystem
 {
     internal class Inventory
     {
-        //how many of the corresponding item ID is in the inventory
+        /// <summary>
+        /// how many of the corresponding item ID is in the inventory
+        /// </summary>
         public int[] Quantities { get; set; } = new int[10];
 
-        //Whether the item at the index is visible/found
+        /// <summary>
+        /// Whether the item at the index is visible/found
+        /// </summary>
         public bool[] isHidden = new bool[10];
 
-        //The maximum weight the inventoy can contain
+        /// <summary>
+        /// The maximum weight the inventoy can contain (kg)
+        /// </summary>
         public int weightLimit { get; set; } = 10;
 
-        //returns the total weight of the inventory
+        /// <summary>
+        /// returns the total weight of the inventory
+        /// </summary>
         public float CheckWeight()
         {
             float weightTotal = 0;
@@ -27,7 +35,10 @@ namespace TextBasedAdventure.InventorySystem
             return weightTotal;
         }
 
-        //Picks up the given item if it's within the weight limit
+        /// <summary>
+        /// Picks up the given item if it's within the weight limit
+        /// </summary>
+        /// <returns> whether the item could be picked up</returns>
         public bool TryPickUp(Item item)
         {
             if (CheckWeight() + item.weight <= weightLimit || weightLimit < 0)
@@ -39,7 +50,10 @@ namespace TextBasedAdventure.InventorySystem
             }
             return false;
         }
-        //picks up multiple of the same item
+        /// <summary>
+        /// tries to pick up multiple of the same item until it can't or the amount is reached
+        /// </summary>
+        ///<returns> whether all of the items could be picked up</returns>
         public bool TryPickUp(Item item, int amount)
         {
             for (int i = 0; i < amount; i++)
@@ -51,13 +65,20 @@ namespace TextBasedAdventure.InventorySystem
             }
             return true;
         }
-        //picks up the item based on ID
+
+        /// <summary>
+        /// picks up the item based on ID
+        /// </summary>
+        /// <returns> whether the item could be picked up</returns>
         public bool TryPickUp(int itemID)
         {
             return TryPickUp(new Item(itemID));
         }
 
-        //Picks up multiple item IDs
+        /// <summary>
+        /// Picks up multiple item IDs. If all can't be picked up none are
+        /// </summary>
+        /// <returns> whether all of the items could be picked up</returns>
         public bool TryPickUp(int[] itemIDs)
         {
             for (int i = 0; i < itemIDs.Length; i++)
@@ -74,12 +95,17 @@ namespace TextBasedAdventure.InventorySystem
             return true;
         }
 
+        /// <summary>
+        /// Picks up the item without checking the weight limits
+        /// </summary>
         public void PickUp(int itemID)
         {
             Quantities[itemID]++;
         }
 
-        //Drops the item if there's at least one in the inventory
+        /// <summary>
+        /// Drops the item if there's at least one in the inventory
+        /// </summary>
         public Item? DropItem(int itemID)
         {
             if (Quantities[itemID] > 0)
@@ -90,6 +116,9 @@ namespace TextBasedAdventure.InventorySystem
             return null;
         }
 
+        /// <summary>
+        /// Drops the item with the given name
+        /// </summary>
         public Item? DropItem(string itemName)
         {
             for (int i = 0; i < Item.defaultItems.Length; i++)
@@ -103,7 +132,10 @@ namespace TextBasedAdventure.InventorySystem
             return null;
         }
 
-        //Returns the contents of the inventory listed out in a string. 
+        /// <summary>
+        /// Returns the contents of the inventory listed out in a string. 
+        /// </summary>
+        /// <param name="displaySelectionNumbers">Whether the string should contain numbers that indicate how to select that item (true = [input 1] Umbrella, false = Umbrella)</param>
         public string GetInventoryString(bool displaySelectionNumbers)
         {
             //the string added to before being returned
@@ -133,16 +165,20 @@ namespace TextBasedAdventure.InventorySystem
                 }
             }
             //Returns "Nothing" if the inventory is empty
-            if (inventoryString.Length == 0) { return "Nothing"; }
+            if (inventoryString.Length == 0) { return "no items"; }
 
             return inventoryString;
         }
 
-        //This function allows the player to select an item from 'inventory'. returns the item ID or -1 if it's an invalid selection/ the inventory has no items of that type
-        public static int SelectItem(Inventory inventory)
+        /// <summary>
+        /// This function allows the player to select an item from 'inventory'. returns the item ID or -1 if it's an invalid selection/ the inventory has no items of that type
+        /// </summary>
+        /// <param name="inventory">the inventory to be selected from</param>
+        /// <param name="preambleText">the text before displaying the items that can be chosen from</param>
+        public static int SelectItem(Inventory inventory, string preambleText)
         {
             //Prompting and recieving the players input
-            Console.WriteLine("\n" + inventory.GetInventoryString(true));
+            Console.WriteLine(preambleText + inventory.GetInventoryString(true));
             Console.WriteLine("Select an item by number or name\n");
 
             string? input = Console.ReadLine();

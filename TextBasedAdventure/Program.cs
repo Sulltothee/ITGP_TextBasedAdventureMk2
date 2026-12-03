@@ -12,6 +12,7 @@ namespace TextBasedAdventure
             {
                 if (int.TryParse(Console.ReadLine(), out int intInput) && intInput < 3 && intInput > 0)
                 {
+                    Console.Clear();
                     if (intInput == 1) { InventoryGameManager.GetInstance().Play(); return; }
 
                     TBAGameManager.GetInstance().Play();

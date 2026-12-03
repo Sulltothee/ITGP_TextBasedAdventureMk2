@@ -7,20 +7,30 @@ namespace TextBasedAdventure.InventorySystem
 {
     internal class Item
     {
-        //the name of the item
+        /// <summary>
+        /// the name of the item
+        /// </summary>
         public string name { get; private set; }
 
-        //the weight of the item
+        /// <summary>
+        /// the weight of the item (kg)
+        /// </summary>
         public float weight { get; private set; } = 0;
 
-        // the id of the item (only used in backend)
+        /// <summary>
+        /// the id of the item (only used in backend)
+        /// </summary>
         public int itemID { get; private set; } = -1;
 
-        //Descriptors of the item
+        /// <summary>
+        ///Description of the item when picked up
+        /// </summary>
         public string initialDescription;
         public string examinedDescription;
 
-        //allows for easier use of item IDs
+        /// <summary>
+        ///Item names with their associated index value
+        /// </summary>
         public enum ItemNames
         {
             Umbrella, HeavyIronKey, BrassKey, SilverKey, BellStriker, Garlic, GarlicPress, CrushedGarlic, WoodenBroom, IronPoker
@@ -44,7 +54,9 @@ namespace TextBasedAdventure.InventorySystem
             examinedDescription = defaultItems[itemID].initialDescription;
         }
 
-        //The statistics used for the items used
+        /// <summary>
+        /// The statistics used for the items
+        /// </summary>
         public static Item[] defaultItems = {
                 new Item("Umbrella", 2 ,0, "A large, black umbrella." , "The fabric shows plenty of wear but is also covered in dust and cobwebs." ),
                 new HeavyIronKey(),
@@ -62,17 +74,22 @@ namespace TextBasedAdventure.InventorySystem
         public float SetWeight(int newWeight) { float oldWeight = weight; weight = newWeight; return oldWeight; }
         public int SetID(int newID) { int oldID = itemID; itemID = newID; return oldID; }
 
-        //Uses the item, doesn't do anything by default, return value is true if the item should be disposed of
+        /// <summary>
+        /// Uses the item, doesn't do anything by default
+        /// </summary>
+        /// <returns>return value is true if the item should be disposed of</returns>
         public virtual bool Use(TBAGameManager context)
         {
             Console.WriteLine("\nNothing happened");
             return false;
         }
 
-        //outputs the examined description of the item
+        /// <summary>
+        /// outputs the examined description of the item
+        /// </summary>
         public virtual void Inspect(TBAGameManager context)
         {
-            Console.WriteLine(examinedDescription);
+            Console.WriteLine("\n" + examinedDescription);
         }
     }
 
@@ -84,7 +101,9 @@ namespace TextBasedAdventure.InventorySystem
 
         }
 
-        //Unlocking the door to the basement
+        /// <summary>
+        /// Unlocking the door to the basement
+        /// </summary>
         public override bool Use(TBAGameManager context)
         {
             if(context.currentRoomIndex == (int)RoomSystem.Room.roomNames.Lobby)
@@ -103,7 +122,9 @@ namespace TextBasedAdventure.InventorySystem
 
         }
 
-        //Unlocking the door to the Study
+        /// <summary>
+        /// Unlocking the door to the Study
+        /// </summary>
         public override bool Use(TBAGameManager context)
         {
             if (context.currentRoomIndex == (int)RoomSystem.Room.roomNames.UpperHall)
@@ -122,7 +143,9 @@ namespace TextBasedAdventure.InventorySystem
 
         }
 
-        //Unlocking the door to the bell tower
+        /// <summary>
+        /// Unlocking the door to the bell tower
+        /// </summary>
         public override bool Use(TBAGameManager context)
         {
             if (context.currentRoomIndex == (int)RoomSystem.Room.roomNames.UpperHall)
@@ -141,6 +164,9 @@ namespace TextBasedAdventure.InventorySystem
 
         }
 
+        /// <summary>
+        /// Ringing the bell
+        /// </summary>
         public override bool Use(TBAGameManager context)
         {
             if (context.currentRoomIndex == (int)RoomSystem.Room.roomNames.BellTower)
@@ -161,6 +187,9 @@ namespace TextBasedAdventure.InventorySystem
 
         }
 
+        /// <summary>
+        /// Crushing the garlic
+        /// </summary>
         public override bool Use(TBAGameManager context)
         {
             //Converting the garlic to crushed garlic if you have the garlic press
@@ -180,6 +209,9 @@ namespace TextBasedAdventure.InventorySystem
         public GarlicPress() : base("Garlic Press", 2,6 ,"A kitchen implement.","Commonly used for recipes requiring crushed herbs.")
         { }
 
+        /// <summary>
+        /// Crushing the garlic
+        /// </summary>
         public override bool Use(TBAGameManager context)
         {
             //Converting the garlic to crushed garlic if you have the garlic
@@ -203,12 +235,15 @@ namespace TextBasedAdventure.InventorySystem
 
         }
 
+        /// <summary>
+        /// Flipping the basement stairs switch
+        /// </summary>
         public override bool Use(TBAGameManager context)
         {
             if (context.currentRoomIndex == (int)RoomSystem.Room.roomNames.BasementStairs)
             {
                 RoomSystem.Room.rooms[(int)RoomSystem.Room.roomNames.HallStairs].Activate(context);
-                return true;
+                return false;
             }
             return base.Use(context);
         }
@@ -221,6 +256,9 @@ namespace TextBasedAdventure.InventorySystem
 
         }
 
+        /// <summary>
+        /// Lighting the fire in the Dining room/ lounge
+        /// </summary>
         public override bool Use(TBAGameManager context)
         {
             if (context.currentRoomIndex == (int)RoomSystem.Room.roomNames.DiningRoom)

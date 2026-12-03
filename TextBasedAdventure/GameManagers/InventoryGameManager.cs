@@ -39,10 +39,9 @@ namespace TextBasedAdventure.GameManagers
             {
                 //Recieving and processing player for what to do with the inventory
                 Console.WriteLine($"in the room theres {roomInventory.GetInventoryString(false)} \nyou can: \n [1]: pick up an item, [2]: view your inventory, [3]: see how heavy your inventory is ,[4] drop an item\n");
-                string? input = Console.ReadLine();
+                string? input = Console.ReadLine()?.ToUpper();
                 if (input != null)
                 {
-                    input = input.ToUpper();
 
                     switch (input)
                     {
@@ -51,7 +50,7 @@ namespace TextBasedAdventure.GameManagers
                         case "PICK":
                         case "PICK UP":
                         case "PICK UP ITEM":
-                            int itemID = InventorySystem.Inventory.SelectItem(roomInventory);
+                            int itemID = InventorySystem.Inventory.SelectItem(roomInventory, "Choose one ");
                             if (itemID >= 0 && roomInventory.Quantities[itemID] > 0)
                             {
                                 if (playerInventory.TryPickUp(itemID))
@@ -89,10 +88,10 @@ namespace TextBasedAdventure.GameManagers
                         case "4":
                         case "DROP":
                         case "DROP ITEM":
-                            itemID = InventorySystem.Inventory.SelectItem(playerInventory);
+                            itemID = InventorySystem.Inventory.SelectItem(playerInventory, "Choose one ");
                             if (itemID >= 0)
                             {
-                                if (playerInventory.DropItem(itemID).itemID < 0)
+                                if (playerInventory.DropItem(itemID)?.itemID < 0)
                                 {
                                     Console.WriteLine("You don't have that item");
                                 }

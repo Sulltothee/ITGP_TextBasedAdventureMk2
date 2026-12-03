@@ -8,12 +8,17 @@ using static TextBasedAdventure.RoomSystem;
 
 namespace TextBasedAdventure.GameManagers
 {
-    //The game manager for the text based adventure (abbreviated to TBA)
+    /// <summary>
+    /// The game manager for the text based adventure (abbreviated to TBA)
+    /// </summary>
     internal class TBAGameManager
     {
         //Singleton stuff
         private static TBAGameManager? instance;
 
+        /// <summary>
+        /// Gets the instance of this singleton
+        /// </summary>
         public static TBAGameManager GetInstance()
         {
             if(instance == null)
@@ -23,17 +28,27 @@ namespace TextBasedAdventure.GameManagers
             return instance;
         }
 
-        //Which room id the player is currently occupying
+        /// <summary>
+        /// Which room id the player is currently occupying
+        /// </summary>
         public int currentRoomIndex { get; set; } = 0;
-        //the player's inventory
+        /// <summary>
+        /// the player's inventory
+        /// </summary>
         public InventorySystem.Inventory playerInventory { get; set; } = new InventorySystem.Inventory();
-        //the amount of life the player currently has
+        /// <summary>
+        /// the amount of life the player currently has (3 is full, 0 death)
+        /// </summary>
         public int playerLife { get; set; } = 3;
 
-        //While this is true the game continues
+        /// <summary>
+        /// While this is true the game continues
+        /// </summary>
         public bool playing = true;
 
-        //The game loop
+        /// <summary>
+        ///The game loop
+        /// </summary>
         public void Play()
         {
             while (playing)
@@ -44,7 +59,9 @@ namespace TextBasedAdventure.GameManagers
             }
         }
 
-        //lets the player access information about their inventory
+        /// <summary>
+        ///lets the player access information about their inventory
+        /// </summary>
         public void ViewInventory()
         {
             //Displays no options if the player's inventory is empty
@@ -57,14 +74,14 @@ namespace TextBasedAdventure.GameManagers
             Console.WriteLine($"\nYou're inventory weighs {playerInventory.CheckWeight()}kg / {playerInventory.weightLimit}kg");
 
             //Allows the player to select an item from their inventory
-            int itemIndex = InventorySystem.Inventory.SelectItem(playerInventory);
+            int itemIndex = InventorySystem.Inventory.SelectItem(playerInventory, "\nIn your inventory there's ");
 
             //returns if the item selection is invalid
             if (itemIndex < 0) { Console.WriteLine("\nInvalid selection"); return; }
 
             //Decide whether to use, inspect or drop the selected item
             Console.WriteLine($"\nyou have selected the {InventorySystem.Item.defaultItems[itemIndex].name} \nwould you like to: \n[1] Use it, [2] Inspect it, [3] Drop it\n");
-            string? input = Console.ReadLine().ToUpper();
+            string? input = Console.ReadLine()?.ToUpper();
             if (input != null)
             {
                 switch (input)
@@ -99,8 +116,9 @@ namespace TextBasedAdventure.GameManagers
                 }
             }
         }
-
-        //Makes the player drop an item
+        /// <summary>
+        ///Makes the player drop an item
+        /// </summary>
         public void playerDropItem(int itemIndex)
         {
             Console.WriteLine($"\nYou drop the {Item.defaultItems[itemIndex].name}");
@@ -108,7 +126,9 @@ namespace TextBasedAdventure.GameManagers
             RoomSystem.Room.rooms[currentRoomIndex].roomInventory.TryPickUp(itemIndex);
         }
 
-        //makes the player take damage
+        /// <summary>
+        ///makes the player take damage
+        /// </summary>
         public void TakeDamage(int damage)
         {
             playerLife-= damage;
@@ -119,7 +139,9 @@ namespace TextBasedAdventure.GameManagers
             }
         }
 
-        //Outputs the player's health status
+        /// <summary>
+        /// Outputs the player's health status
+        /// </summary>
         public void CheckHealth()
         {
             if(playerLife < 0) { playerLife = 0; }

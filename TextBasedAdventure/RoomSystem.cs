@@ -10,7 +10,9 @@ namespace TextBasedAdventure
     {
         public class Room
         {
-            //The data and methods of the rooms
+            /// <summary>
+            /// The data and methods of the rooms
+            /// </summary>
             public static Room[] rooms = new Room[]
             {
                 new Lobby(),
@@ -25,29 +27,51 @@ namespace TextBasedAdventure
                 new Study(),
             };
 
-            //The room's name
-            public string name = "";
+            /// <summary>
+            /// The room's name
+            /// </summary>
+            public string name { get; internal set; } = "";
 
-            //The names of the rooms this connects to, used for default move function
-            public string[] connectionNames = new string[0];
+            /// <summary>
+            /// The names of the rooms this connects to, used for default move function
+            /// </summary>
+            public string[] connectionNames { get; internal set; } = new string[0];
 
-            //The the associated room indexes of the above names
-            public int[] connectionRoomIndexes = new int[0];
+            /// <summary>
+            /// The the associated room indexes of the above names
+            /// </summary>
+            public int[] connectionRoomIndexes { get; internal set; } = new int[0];
 
-            //The room's inventory
-            public InventorySystem.Inventory roomInventory = new InventorySystem.Inventory();
+            /// <summary>
+            /// The room's inventory
+            /// </summary>
+            public InventorySystem.Inventory roomInventory { get; internal set; } = new InventorySystem.Inventory();
 
-            //The index of this room
-            public int roomIndex = -1;
+            /// <summary>
+            /// The index of this room
+            /// </summary>
+            public int roomIndex { get; internal set; } = -1;
 
-            //A description of this room
-            public string description = "";
+            /// <summary>
+            /// A description of this room
+            /// </summary>
+            public string description { get; internal set; } = "";
 
-            //allows for easier use of room IDs
+            /// <summary>
+            /// Whether the room has been searched yet
+            /// </summary>
+            public bool searched { get; internal set; } = false;  
+
+            /// <summary>
+            /// Room names in the form of an enum with the same value as their index
+            /// </summary>
             public enum roomNames {Lobby, BasementStairs, Basement, DiningRoom, Kitchen, Lounge, HallStairs, UpperHall, BellTower, Study }
 
-            //Selection allows the choice to be made elsewhere to reduce copied code.
-            public virtual void Process(TBAGameManager context, string selection = "")
+            /// <summary>
+            /// What happens in this room every "turn". 
+            /// </summary>
+            /// <param name="selection"> Selection allows the choice to be made elsewhere then processed here to reduce copied code.</param>
+            public virtual void Process(TBAGameManager context, string? selection = "")
             {
                 //Collects new input if none has been recieved this turn. otherwise uses the premade input
                 if (selection == "")
@@ -100,26 +124,31 @@ namespace TextBasedAdventure
                 
             }
 
-            //Returns a string that communicates the rooms that can be moved to
+            /// <summary>
+            /// 
+            /// </summary>
+            /// <returns>Returns a string that communicates the rooms that can be moved to to the player</returns>
             public virtual string MovementOptionString()
             {
                 string returnString = "";
                 for (int i = 0; i < connectionNames.Length; i++)
                 {
-
-                    returnString += $"[{i + 1}] {connectionNames[i]} ";
+                    returnString += $"[input {i + 1}] {connectionNames[i]} ";
                 }
 
                 return returnString;
             }
 
-            public virtual void Move(TBAGameManager context)
+            /// <summary>
+            /// Allows the player to select and move to a room
+            /// </summary>
+            private void Move(TBAGameManager context)
             {
                 //Get information from the room to describe the options
                 Console.WriteLine($"\n{MovementOptionString()} \nWhere would you like to go?\n");
 
                 //get and process information about the moving options
-                string? input = Console.ReadLine().ToUpper();
+                string? input = Console.ReadLine()?.ToUpper();
                 if (input != null)
                 {
                     switch (input)
@@ -129,9 +158,12 @@ namespace TextBasedAdventure
                         case "2":
                         case "3":
                         case "4":
-                            if (int.TryParse(input, out int inputNumber) && inputNumber <= connectionNames.Length && CheckMovement(context,--inputNumber))
+                            if (int.TryParse(input, out int inputNumber) && inputNumber <= connectionNames.Length)
                             {
-                                ChangeRoom(context, inputNumber);
+                                if (CheckMovement(context, --inputNumber))
+                                {
+                                    ChangeRoom(context, inputNumber);
+                                }
                                 return;
                             }
                             break;
@@ -153,31 +185,39 @@ namespace TextBasedAdventure
                 Console.WriteLine("\nInvalid Input");
             }
 
-            public void ChangeRoom(TBAGameManager context,int newRoomIndex)
+            //Changing between rooms
+            private void ChangeRoom(TBAGameManager context,int newRoomIndex)
             {
                 context.currentRoomIndex = connectionRoomIndexes[newRoomIndex];
-                Console.WriteLine($"\nYou are now in the {Room.rooms[newRoomIndex].name}");
+                Console.Clear();
+                Console.WriteLine($"\nYou are now in the {Room.rooms[connectionRoomIndexes[newRoomIndex]].name}");
             }
 
             //Checks if you can move from this room to the one at the index. Don't know if this'll be used
-            bool CheckMovement(TBAGameManager context,int otherRoomIndex)
+            private bool CheckMovement(TBAGameManager context,int otherRoomIndex)
             {
                 return (CanMoveFrom(context) && rooms[connectionRoomIndexes[otherRoomIndex]].CanMoveTo(context));
             }
 
-            //Checks if you can move to this room
+            /// <summary>
+            /// Checks if you can move to this room
+            /// </summary>
             public virtual bool CanMoveTo(TBAGameManager context)
             {
                 return true;
             }
 
-            //Checks if you can move from this room
+            /// <summary>
+            /// Checks if you can move from this room
+            /// </summary>
             public virtual bool CanMoveFrom(TBAGameManager context)
             {
                 return true;
             }
 
-            //Picking up an item from this room
+            /// <summary>
+            /// Allows the player to select and pick up an item from this room
+            /// </summary>
             public virtual void PickUpItem(TBAGameManager context)
             {
                 //Displays no options if the room's inventory appears empty
@@ -194,13 +234,9 @@ namespace TextBasedAdventure
                     Console.WriteLine("\nThe room appears empty");
                     return;
                 }
-                
-
-                //fetch information about revealed items
-                Console.WriteLine($"\nin the room there's {roomInventory.GetInventoryString(true)}");
 
                 //Selects and attempts to pick up an item from the item
-                int itemIndex = InventorySystem.Inventory.SelectItem(roomInventory);
+                int itemIndex = InventorySystem.Inventory.SelectItem(roomInventory, "\nIn the room there's ");
                 if (itemIndex > -1)
                 {
                     if (context.playerInventory.TryPickUp(itemIndex))
@@ -216,17 +252,25 @@ namespace TextBasedAdventure
                 Console.WriteLine("\nInvalid Input");
             }
 
-            //Communicates all the items in the room, some rooms output their fixtures in the overrides
+            /// <summary>
+            /// Communicates and reveals all the items in the room, some rooms output their fixtures in the overrides
+            /// </summary>
             public virtual void Search(TBAGameManager context)
             {
+
                 for (int i = 0; i < roomInventory.isHidden.Length; i++)
                 {
                     roomInventory.isHidden[i] = false;
                 }
+
+                //Changing the output 
                 Console.WriteLine($"\nin the room there's {roomInventory.GetInventoryString(false)}");
+                searched = true;
             }
 
-            //"Activates" the room. every room which can be interacted with is just turned on/ off so this reduces the need to cast
+            /// <summary>
+            /// Interacts with the room. every room which can be interacted with is just turned on/ off so this reduces the need to cast
+            /// </summary>
             public virtual void Activate(TBAGameManager context)
             {
 
@@ -234,10 +278,10 @@ namespace TextBasedAdventure
 
         }
 
-        ///The following are the unique classes for each room
+        //The following are the unique classes for each room
+
         public class Lobby : Room
         {
-
             public Lobby()
             {
                 name = "Lobby";
@@ -255,7 +299,6 @@ namespace TextBasedAdventure
 
         public class BasementStairs : Room
         {
-
             public BasementStairs()
             {
                 name = "Basement Stairs";
@@ -277,42 +320,57 @@ namespace TextBasedAdventure
             //doesn't let you enter the basement stairs if the door is locked
             public override bool CanMoveTo(TBAGameManager context)
             {
-                if (doorLocked) { Console.WriteLine("The basement door is locked"); }
+                if (doorLocked) { Console.WriteLine("\nThe basement door is locked"); }
                 return !doorLocked;
             }
 
             //gives the player the option to hurt themself on the switches
-            public override void Process(TBAGameManager context, string selection = "")
+            public override void Process(TBAGameManager context, string? selection = "")
             {
-                //recieving input
-                Console.WriteLine("You are in the " + name + ". " + description);
-                Console.WriteLine("\nWhat would you like to do? \n[1] Move \n[2] View inventory \n[3] Pick up item \n[4] Search the room\n[5] Check your health\n[6] Attempt to flip the switch\n");
-                string? input = Console.ReadLine()?.ToUpper();
+                string? input = "";
 
-                
-                if(input == "6" || input == "FLIP" || input == "SWITCH")
+                //only giving the option to flip the switch if the room's been searched and the switches have been found
+                if (searched)
                 {
-                    //making the player take damage if they attempt to flip the switch while they're off
-                    if (!((HallStairs)rooms[(int)roomNames.HallStairs]).lightsOnUpstairs)
+                    //recieving input
+                    Console.WriteLine("You are in the " + name + ". " + description);
+                    Console.WriteLine("\nWhat would you like to do? \n[1] Move \n[2] View inventory \n[3] Pick up item \n[4] Search the room\n[5] Check your health\n[6] Attempt to flip the switch\n");
+                    input = Console.ReadLine()?.ToUpper();
+
+
+                    if (input == "6" || input == "FLIP" || input == "SWITCH")
                     {
-                        Console.WriteLine("\nThe switches shock you sharply");
-                        context.TakeDamage(1);                      
+                        //making the player take damage if they attempt to flip the switch while they're off
+                        if (!((HallStairs)rooms[(int)roomNames.HallStairs]).lightsOnUpstairs)
+                        {
+                            Console.WriteLine("\nThe switches shock you sharply");
+                            context.TakeDamage(1);
+                        }
+                        //Allowing the player to flip the switch back if they so please
+                        else
+                        {
+                            rooms[(int)roomNames.HallStairs].Activate(context);
+                        }
+                        return;
                     }
-                    //Allowing the player to flip the switch back if they so please
-                    else
-                    {
-                        ((HallStairs)rooms[(int)roomNames.HallStairs]).lightsOnUpstairs = false;
-                        Console.WriteLine("\nThe lights upstairs are off again");
-                    }
-                    return;
                 }
 
                 base.Process(context, input);
+            }
+
+            //Describing the switch
+            public override void Search(TBAGameManager context)
+            {
+                string switchPos = "Off";
+                if (((HallStairs)rooms[(int)roomNames.HallStairs]).lightsOnUpstairs) { switchPos = "On"; }
+                Console.WriteLine($"\nA set of large levers connected to unprotected wires is mounted on the wall, beneath a sign that says \"Danger, Electricity\".  The lever marked 'Upstairs' is in the {switchPos} position.");
+                base.Search(context);
             }
         }
 
         public class Basement : Room
         {
+            //Whether the bat is still there (true) or has fled (false)
             bool BatThere = true;
 
             public Basement()
@@ -330,6 +388,7 @@ namespace TextBasedAdventure
 
             public override void Search(TBAGameManager context)
             {
+                //Bat interractions
                 if(BatThere)
                 {
                     //the bat runs away
@@ -468,7 +527,7 @@ namespace TextBasedAdventure
             //Doesn't let you move to this room if the lights arent on
             public override bool CanMoveTo(TBAGameManager context)
             {
-                if (!lightsOnUpstairs) { Console.WriteLine("The lights are off upstairs, you can't go up there"); }
+                if (!lightsOnUpstairs) { Console.WriteLine("\nThe lights are off upstairs, you can't go up there"); }
                 return lightsOnUpstairs;
             }
         }
@@ -511,7 +570,7 @@ namespace TextBasedAdventure
             //doesn't let you enter the Bell tower if the door is locked
             public override bool CanMoveTo(TBAGameManager context)
             {
-                if (doorLocked) { Console.WriteLine("The bell tower door is locked"); }
+                if (doorLocked) { Console.WriteLine("\nThe bell tower door is locked"); }
                 return !doorLocked;
             }
         }
@@ -542,7 +601,7 @@ namespace TextBasedAdventure
             //doesn't let you enter the study if the door is locked
             public override bool CanMoveTo(TBAGameManager context)
             {
-                if (doorLocked) { Console.WriteLine("The study door is locked"); }
+                if (doorLocked) { Console.WriteLine("\nThe study door is locked"); }
                 return !doorLocked;
             }
         }
