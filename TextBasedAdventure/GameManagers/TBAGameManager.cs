@@ -54,7 +54,7 @@ namespace TextBasedAdventure.GameManagers
             while (playing)
             {
                 //Makes the current room do its turn by turn activities
-                RoomSystem.Room.rooms[currentRoomIndex].Process(this);
+                RoomSystem.Room.rooms[currentRoomIndex].Process();
                 Console.Write("\n\n");
             }
         }
@@ -90,7 +90,7 @@ namespace TextBasedAdventure.GameManagers
                     case "1":
                     case "USE IT":
                     case "USE":
-                        if (InventorySystem.Item.defaultItems[itemIndex].Use(this))
+                        if (InventorySystem.Item.defaultItems[itemIndex].Use())
                         {
                             playerInventory.Quantities[itemIndex]--;
                         }
@@ -100,7 +100,7 @@ namespace TextBasedAdventure.GameManagers
                     case "2":
                     case "INSPECT":
                     case "INSPECT ITEM":
-                        InventorySystem.Item.defaultItems[itemIndex].Inspect(this);
+                        InventorySystem.Item.defaultItems[itemIndex].Inspect();
                         break;
 
                     //Dropping the item

@@ -78,7 +78,7 @@ namespace TextBasedAdventure.InventorySystem
         /// Uses the item, doesn't do anything by default
         /// </summary>
         /// <returns>return value is true if the item should be disposed of</returns>
-        public virtual bool Use(TBAGameManager context)
+        public virtual bool Use()
         {
             Console.WriteLine("\nNothing happened");
             return false;
@@ -87,7 +87,7 @@ namespace TextBasedAdventure.InventorySystem
         /// <summary>
         /// outputs the examined description of the item
         /// </summary>
-        public virtual void Inspect(TBAGameManager context)
+        public virtual void Inspect()
         {
             Console.WriteLine("\n" + examinedDescription);
         }
@@ -104,14 +104,14 @@ namespace TextBasedAdventure.InventorySystem
         /// <summary>
         /// Unlocking the door to the basement
         /// </summary>
-        public override bool Use(TBAGameManager context)
+        public override bool Use()
         {
-            if(context.currentRoomIndex == (int)RoomSystem.Room.roomNames.Lobby)
+            if(TBAGameManager.GetInstance().currentRoomIndex == (int)RoomSystem.Room.roomNames.Lobby)
             {
-                RoomSystem.Room.rooms[(int)RoomSystem.Room.roomNames.BasementStairs].Activate(context);
+                RoomSystem.Room.rooms[(int)RoomSystem.Room.roomNames.BasementStairs].Activate();
                 return true;
             }
-            return base.Use(context);
+            return base.Use();
         }
     }
 
@@ -125,14 +125,14 @@ namespace TextBasedAdventure.InventorySystem
         /// <summary>
         /// Unlocking the door to the Study
         /// </summary>
-        public override bool Use(TBAGameManager context)
+        public override bool Use()
         {
-            if (context.currentRoomIndex == (int)RoomSystem.Room.roomNames.UpperHall)
+            if (TBAGameManager.GetInstance().currentRoomIndex == (int)RoomSystem.Room.roomNames.UpperHall)
             {
-                RoomSystem.Room.rooms[(int)RoomSystem.Room.roomNames.Study].Activate(context);
+                RoomSystem.Room.rooms[(int)RoomSystem.Room.roomNames.Study].Activate();
                 return true;
             }
-            return base.Use(context);
+            return base.Use();
         }
     }
 
@@ -146,14 +146,14 @@ namespace TextBasedAdventure.InventorySystem
         /// <summary>
         /// Unlocking the door to the bell tower
         /// </summary>
-        public override bool Use(TBAGameManager context)
+        public override bool Use()
         {
-            if (context.currentRoomIndex == (int)RoomSystem.Room.roomNames.UpperHall)
+            if (TBAGameManager.GetInstance().currentRoomIndex == (int)RoomSystem.Room.roomNames.UpperHall)
             {
-                RoomSystem.Room.rooms[(int)RoomSystem.Room.roomNames.BellTower].Activate(context);
+                RoomSystem.Room.rooms[(int)RoomSystem.Room.roomNames.BellTower].Activate();
                 return true;
             }
-            return base.Use(context);
+            return base.Use();
         }
     }
 
@@ -167,16 +167,16 @@ namespace TextBasedAdventure.InventorySystem
         /// <summary>
         /// Ringing the bell
         /// </summary>
-        public override bool Use(TBAGameManager context)
+        public override bool Use()
         {
-            if (context.currentRoomIndex == (int)RoomSystem.Room.roomNames.BellTower)
+            if (TBAGameManager.GetInstance().currentRoomIndex == (int)RoomSystem.Room.roomNames.BellTower)
             {
                 //Winning the game
                 Console.WriteLine("\nYou strike the bell, it rings loud and clear. you have won");
-                context.playing = false;
+                TBAGameManager.GetInstance().playing = false;
                 return true;
             }
-            return base.Use(context);
+            return base.Use();
         }
     }
 
@@ -190,17 +190,17 @@ namespace TextBasedAdventure.InventorySystem
         /// <summary>
         /// Crushing the garlic
         /// </summary>
-        public override bool Use(TBAGameManager context)
+        public override bool Use()
         {
             //Converting the garlic to crushed garlic if you have the garlic press
-            Inventory playerInventory = context.playerInventory;
+            Inventory playerInventory = TBAGameManager.GetInstance().playerInventory;
             if (playerInventory.Quantities[(int)ItemNames.GarlicPress] > 0)
             {
                 Console.WriteLine("\nYou crush the garlic with the garlic press, transforming it into crushed garlic");
                 playerInventory.PickUp((int)ItemNames.CrushedGarlic);
                 return true;
             }
-            return base.Use(context);
+            return base.Use();
         }
     }
 
@@ -212,10 +212,10 @@ namespace TextBasedAdventure.InventorySystem
         /// <summary>
         /// Crushing the garlic
         /// </summary>
-        public override bool Use(TBAGameManager context)
+        public override bool Use()
         {
             //Converting the garlic to crushed garlic if you have the garlic
-            Inventory playerInventory = context.playerInventory;
+            Inventory playerInventory = TBAGameManager.GetInstance().playerInventory;
             if (playerInventory.Quantities[(int)ItemNames.Garlic] > 0)
             {
                 Console.Write("\nYou use the garlic press to crush the garlic, you now have crushed garlic");
@@ -223,7 +223,7 @@ namespace TextBasedAdventure.InventorySystem
                 playerInventory.Quantities[(int)ItemNames.Garlic]--;
                 return false;
             }
-            return base.Use(context);
+            return base.Use();
         }
 
     }
@@ -238,14 +238,14 @@ namespace TextBasedAdventure.InventorySystem
         /// <summary>
         /// Flipping the basement stairs switch
         /// </summary>
-        public override bool Use(TBAGameManager context)
+        public override bool Use()
         {
-            if (context.currentRoomIndex == (int)RoomSystem.Room.roomNames.BasementStairs)
+            if (TBAGameManager.GetInstance().currentRoomIndex == (int)RoomSystem.Room.roomNames.BasementStairs)
             {
-                RoomSystem.Room.rooms[(int)RoomSystem.Room.roomNames.HallStairs].Activate(context);
+                RoomSystem.Room.rooms[(int)RoomSystem.Room.roomNames.HallStairs].Activate();
                 return false;
             }
-            return base.Use(context);
+            return base.Use();
         }
     }
 
@@ -259,19 +259,19 @@ namespace TextBasedAdventure.InventorySystem
         /// <summary>
         /// Lighting the fire in the Dining room/ lounge
         /// </summary>
-        public override bool Use(TBAGameManager context)
+        public override bool Use()
         {
-            if (context.currentRoomIndex == (int)RoomSystem.Room.roomNames.DiningRoom)
+            if (TBAGameManager.GetInstance().currentRoomIndex == (int)RoomSystem.Room.roomNames.DiningRoom)
             {
-                RoomSystem.Room.rooms[(int)RoomSystem.Room.roomNames.DiningRoom].Activate(context);
+                RoomSystem.Room.rooms[(int)RoomSystem.Room.roomNames.DiningRoom].Activate();
                 return false;
             }
-            if (context.currentRoomIndex == (int)RoomSystem.Room.roomNames.Lounge)
+            if (TBAGameManager.GetInstance().currentRoomIndex == (int)RoomSystem.Room.roomNames.Lounge)
             {
-                RoomSystem.Room.rooms[(int)RoomSystem.Room.roomNames.Lounge].Activate(context);
+                RoomSystem.Room.rooms[(int)RoomSystem.Room.roomNames.Lounge].Activate();
                 return false;
             }
-            return base.Use(context);
+            return base.Use();
         }
     }
 }
