@@ -243,6 +243,7 @@ namespace TextBasedAdventure
                     {
                         //Picking up the item
                         Console.WriteLine($"\nyou pick up the {Item.defaultItems[itemIndex].name}");
+                        Console.WriteLine("It's " + Item.defaultItems[itemIndex].initialDescription);
                         roomInventory.DropItem(itemIndex);
                         return;
                     }
@@ -312,7 +313,7 @@ namespace TextBasedAdventure
             /// <summary>
             /// Unlocks the door
             /// </summary>
-            public bool doorLocked = true;
+            public bool doorLocked { get; private set; } = true;
             public override void Activate()
             {
                 doorLocked = false;
@@ -435,7 +436,7 @@ namespace TextBasedAdventure
             /// <summary>
             /// lights the fireplace
             /// </summary>
-            public bool fireplaceLit = false;
+            public bool fireplaceLit { get; private set; } = false;
             public override void Activate()
             {
                 fireplaceLit = true;
@@ -490,7 +491,7 @@ namespace TextBasedAdventure
             /// <summary>
             /// lights the fireplace
             /// </summary>
-            public bool fireplaceLit = false;
+            public bool fireplaceLit { get; private set; } = false;
             public override void Activate()
             {
                 fireplaceLit = true;
@@ -525,7 +526,7 @@ namespace TextBasedAdventure
             /// <summary>
             /// Turns on the upstairs lights
             /// </summary>
-            public bool lightsOnUpstairs = false;
+            public bool lightsOnUpstairs { get; private set; } = false;
 
             public override void Activate()
             {
@@ -582,7 +583,7 @@ namespace TextBasedAdventure
             /// <summary>
             /// Unlocks the door
             /// </summary>
-            public bool doorLocked = true;
+            public bool doorLocked { get; private set; } = true;
             public override void Activate()
             {
                 doorLocked = false;
@@ -617,7 +618,7 @@ namespace TextBasedAdventure
             /// <summary>
             /// Unlocks the door
             /// </summary>
-            public bool doorLocked = true;
+            public bool doorLocked { get; private set; } = true;
             public override void Activate()
             {
                 doorLocked = false;

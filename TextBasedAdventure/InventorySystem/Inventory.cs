@@ -15,7 +15,7 @@ namespace TextBasedAdventure.InventorySystem
         /// <summary>
         /// Whether the item at the index is visible/found
         /// </summary>
-        public bool[] isHidden = new bool[10];
+        public bool[] isHidden { get; private set; } = new bool[10];
 
         /// <summary>
         /// The maximum weight the inventoy can contain (kg)

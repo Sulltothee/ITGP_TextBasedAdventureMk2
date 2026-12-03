@@ -25,8 +25,12 @@ namespace TextBasedAdventure.InventorySystem
         /// <summary>
         ///Description of the item when picked up
         /// </summary>
-        public string initialDescription;
-        public string examinedDescription;
+        public string initialDescription { get; private set; }
+
+        /// <summary>
+        /// Description of the item when examined
+        /// </summary>
+        public string examinedDescription { get; private set; }
 
         /// <summary>
         ///Item names with their associated index value
@@ -58,14 +62,14 @@ namespace TextBasedAdventure.InventorySystem
         /// The statistics used for the items
         /// </summary>
         public static Item[] defaultItems = {
-                new Item("Umbrella", 2 ,0, "A large, black umbrella." , "The fabric shows plenty of wear but is also covered in dust and cobwebs." ),
+                new Item("Umbrella", 2 ,0, "a large, black umbrella." , "The fabric shows plenty of wear but is also covered in dust and cobwebs." ),
                 new HeavyIronKey(),
                 new BrassKey(),
                 new SilverKey(),
                 new BellStriker(),
                 new Garlic(),
                 new GarlicPress(),
-                new Item("Crushed Garlic", 0.1f,7,"A pungent oily substance suitable for cooking or fending off vampires.","A pungent oily substance suitable for cooking or fending off vampires."),
+                new Item("Crushed Garlic", 0.1f,7,"a pungent oily substance suitable for cooking or fending off vampires.","A pungent oily substance suitable for cooking or fending off vampires."),
                 new WoodenBroom(),
                 new HeavyIronPoker() };
 
@@ -96,7 +100,7 @@ namespace TextBasedAdventure.InventorySystem
     //Subclasses for items with ways to use them
     internal class HeavyIronKey : Item
     {
-        public HeavyIronKey() : base("Heavy Iron Key", 1, 1, "A heavy key, made of iron.", "This key is large and quite rusty.  It looks very utilitarian and may open an unglamourous part of the house.")
+        public HeavyIronKey() : base("Heavy Iron Key", 1, 1, "a heavy key, made of iron.", "This key is large and quite rusty.  It looks very utilitarian and may open an unglamourous part of the house.")
         {
 
         }
@@ -117,7 +121,7 @@ namespace TextBasedAdventure.InventorySystem
 
     internal class BrassKey : Item
     {
-        public BrassKey() : base("Brass Key", 0.8f, 2, "A sturdy key, made of brass.", "This key is compact and strong, the wear on the shaft suggests regular use.  A book is engraved on the bow.")
+        public BrassKey() : base("Brass Key", 0.8f, 2, "a sturdy key, made of brass.", "This key is compact and strong, the wear on the shaft suggests regular use.  A book is engraved on the bow.")
         {
 
         }
@@ -138,7 +142,7 @@ namespace TextBasedAdventure.InventorySystem
 
     internal class SilverKey : Item
     {
-        public SilverKey() : base("Silver Key", 0.5f, 3, "A fine key, made of silver.", "This key is small, delicate but quite tarnished.  A bell is embossed on the bow.")
+        public SilverKey() : base("Silver Key", 0.5f, 3, "a fine key, made of silver.", "This key is small, delicate but quite tarnished.  A bell is embossed on the bow.")
         {
 
         }
@@ -159,7 +163,7 @@ namespace TextBasedAdventure.InventorySystem
 
     internal class BellStriker : Item
     {
-        public BellStriker() : base("Bell Striker", 8, 4, "A heavy round weight on a thick rope.", "A heavy lead weight shows signs of being repeatedly struck against another object,  A loop on the end of the rope indicates it is meant to hang from something.")
+        public BellStriker() : base("Bell Striker", 8, 4, "a heavy round weight on a thick rope.", "A heavy lead weight shows signs of being repeatedly struck against another object,  A loop on the end of the rope indicates it is meant to hang from something.")
         {
 
         }
@@ -182,7 +186,7 @@ namespace TextBasedAdventure.InventorySystem
 
     internal class Garlic : Item
     {
-        public Garlic() : base("Garlic", 0.1f, 5, "A bulb of garlic.", "Suprisingly fresh.")
+        public Garlic() : base("Garlic", 0.1f, 5, "a bulb of garlic.", "Suprisingly fresh.")
         {
 
         }
@@ -206,7 +210,7 @@ namespace TextBasedAdventure.InventorySystem
 
     internal class GarlicPress : Item
     {
-        public GarlicPress() : base("Garlic Press", 2,6 ,"A kitchen implement.","Commonly used for recipes requiring crushed herbs.")
+        public GarlicPress() : base("Garlic Press", 2,6 ,"a kitchen implement.","Commonly used for recipes requiring crushed herbs.")
         { }
 
         /// <summary>
@@ -230,7 +234,7 @@ namespace TextBasedAdventure.InventorySystem
 
     internal class WoodenBroom : Item
     {
-        public WoodenBroom() : base("Wooden Broom", 5, 8, "A servicable wooden broom for sweeping floors.", "A servicable wooden broom for sweeping floors.")
+        public WoodenBroom() : base("Wooden Broom", 5, 8, "a servicable wooden broom for sweeping floors.", "A servicable wooden broom for sweeping floors.")
         {
 
         }
@@ -251,7 +255,7 @@ namespace TextBasedAdventure.InventorySystem
 
     internal class HeavyIronPoker : Item
     {
-        public HeavyIronPoker() : base("Iron Poker", 5, 9, "A heavy iron poker.", "The tip is coated with ash.")
+        public HeavyIronPoker() : base("Iron Poker", 5, 9, "a heavy iron poker.", "The tip is coated with ash.")
         {
 
         }

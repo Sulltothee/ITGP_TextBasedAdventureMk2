@@ -13,7 +13,9 @@ namespace TextBasedAdventure.GameManagers
     /// </summary>
     internal class TBAGameManager
     {
-        //Singleton stuff
+        /// <summary>
+        /// The instance
+        /// </summary>
         private static TBAGameManager? instance;
 
         /// <summary>
@@ -31,20 +33,20 @@ namespace TextBasedAdventure.GameManagers
         /// <summary>
         /// Which room id the player is currently occupying
         /// </summary>
-        public int currentRoomIndex { get; set; } = 0;
+        public int currentRoomIndex { get; internal set; } = 0;
         /// <summary>
         /// the player's inventory
         /// </summary>
-        public InventorySystem.Inventory playerInventory { get; set; } = new InventorySystem.Inventory();
+        public InventorySystem.Inventory playerInventory { get; private set; } = new InventorySystem.Inventory();
         /// <summary>
         /// the amount of life the player currently has (3 is full, 0 death)
         /// </summary>
-        public int playerLife { get; set; } = 3;
+        public int playerLife { get; private set; } = 3;
 
         /// <summary>
         /// While this is true the game continues
         /// </summary>
-        public bool playing = true;
+        public bool playing { get; internal set; } = true;
 
         /// <summary>
         ///The game loop
